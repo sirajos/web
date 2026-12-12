@@ -1,0 +1,1017 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SirajOS · Academy management for Islamic education institutions</title>
+  <meta name="description" content="SirajOS brings students, classes, teachers, timetables, attendance, Qur'an progress and AI parent reports into one platform built for Islamic education institutions, under your academy's name. Less admin. More teaching.">
+  <meta property="og:title" content="SirajOS · Less admin. More teaching.">
+  <meta property="og:description" content="The operating system for Qur'an academies, Islamic institutes and Arabic schools.">
+  <meta property="og:url" content="https://sirajos.com/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="SirajOS">
+  <meta property="og:image" content="https://sirajos.com/assets/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="SirajOS. Less admin. More teaching.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://sirajos.com/">
+  <meta name="theme-color" content="#3A3FD8">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="assets/favicon-512.png">
+  <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/fonts.css">
+  <style>
+    :root {
+      --indigo: #3A3FD8;
+      --indigo-deep: #2A2EB0;
+      --indigo-soft: #EEEFFD;
+      --coral: #FF7A59;
+      --coral-soft: #FFF0EB;
+      --lavender: #8F8CF2;
+      --cloud: #F5F6FB;
+      --night: #14152B;
+      --ink-2: #474964;
+      --ink-3: #7A7C96;
+      --line: #E4E6F0;
+      --green: #1F8A5B;
+      --green-soft: #E7F5EE;
+      --amber: #B7791F;
+      --amber-soft: #FDF4E3;
+      --radius: 16px;
+      --max: 1200px;
+      --shadow-lg: 0 40px 80px -30px rgba(20,21,43,.30), 0 16px 32px -16px rgba(58,63,216,.18);
+    }
+    * { box-sizing: border-box; }
+    @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+    body {
+      margin: 0; font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+      color: var(--night); background: #fff; line-height: 1.6; -webkit-font-smoothing: antialiased;
+      font-feature-settings: "cv11", "ss01";
+    }
+    a { color: var(--indigo); }
+    img { max-width: 100%; display: block; }
+    .wrap { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
+    h1, h2, h3, h4 { line-height: 1.12; letter-spacing: -0.025em; margin: 0; }
+    h2 { font-size: clamp(30px, 4vw, 46px); font-weight: 800; }
+    h3 { font-weight: 700; }
+    p { margin: 0; }
+    .eyebrow { display: inline-block; font-size: 13px; font-weight: 700; letter-spacing: .09em; text-transform: uppercase; color: var(--indigo); margin-bottom: 16px; }
+    .lead { font-size: 19px; color: var(--ink-2); line-height: 1.6; }
+    section { padding: 112px 0; }
+    .section-head { max-width: 720px; margin-bottom: 56px; }
+    .section-head.center { margin-left: auto; margin-right: auto; text-align: center; }
+    .section-head .lead { margin-top: 18px; }
+    .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px; font: inherit; font-weight: 600; font-size: 16px;
+      text-decoration: none; cursor: pointer; border: 0; border-radius: 10px; padding: 14px 22px; transition: background .15s, transform .15s, box-shadow .15s;
+      white-space: nowrap;
+    }
+    .btn svg { width: 18px; height: 18px; }
+    .btn-primary { background: var(--indigo); color: #fff; box-shadow: 0 8px 20px -8px rgba(58,63,216,.6); }
+    .btn-primary:hover { background: var(--indigo-deep); }
+    .btn-primary:active { transform: translateY(1px); }
+    .btn-ghost { background: #fff; color: var(--night); border: 1px solid var(--line); }
+    .btn-ghost:hover { border-color: #C9CBDD; }
+    .btn:focus-visible, a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible { outline: 3px solid var(--lavender); outline-offset: 2px; }
+
+    /* ---------- Nav ---------- */
+    .nav { position: sticky; top: 0; z-index: 50; background: rgba(255,255,255,.88); backdrop-filter: saturate(180%) blur(14px); -webkit-backdrop-filter: saturate(180%) blur(14px); border-bottom: 1px solid transparent; transition: border-color .2s; }
+    .nav.scrolled { border-bottom-color: var(--line); }
+    .nav-inner { display: flex; align-items: center; justify-content: space-between; height: 72px; }
+    .nav .logo img { height: 34px; width: auto; }
+    .nav-links { display: flex; gap: 32px; list-style: none; margin: 0; padding: 0; }
+    .nav-links a { color: var(--ink-2); text-decoration: none; font-size: 15px; font-weight: 500; }
+    .nav-links a:hover { color: var(--night); }
+    .nav-cta { display: flex; gap: 10px; align-items: center; }
+    .nav-cta .btn { padding: 10px 18px; font-size: 15px; }
+    .menu-btn { display: none; background: none; border: 0; padding: 8px; cursor: pointer; color: var(--night); }
+    .menu-btn svg { width: 26px; height: 26px; }
+    .mobile-menu { display: none; border-top: 1px solid var(--line); background: #fff; padding: 12px 24px 24px; }
+    .mobile-menu a { display: block; padding: 12px 0; color: var(--night); text-decoration: none; font-weight: 500; border-bottom: 1px solid var(--line); }
+    .mobile-menu .btn { display: flex; width: 100%; margin-top: 16px; border-bottom: 0; color: #fff; }
+    .nav.open .mobile-menu { display: block; }
+    @media (max-width: 900px) {
+      .nav-links, .nav-cta .btn { display: none; }
+      .menu-btn { display: block; }
+    }
+
+    /* ---------- Hero ---------- */
+    .hero { position: relative; padding: 80px 0 0; background: linear-gradient(180deg, var(--cloud) 0%, var(--cloud) 72%, #fff 72%); overflow: hidden; }
+    .hero::before { content: ""; position: absolute; inset: 0; pointer-events: none;
+      background: radial-gradient(800px 500px at 88% 0%, rgba(143,140,242,.30), transparent 60%), radial-gradient(700px 420px at 0% 40%, rgba(255,122,89,.10), transparent 60%); }
+    .hero .wrap { position: relative; }
+    .hero-copy { max-width: 860px; margin: 0 auto; text-align: center; }
+    .badge { display: inline-flex; align-items: center; gap: 10px; background: #fff; border: 1px solid var(--line); border-radius: 999px; padding: 6px 16px 6px 6px; font-size: 14px; font-weight: 500; color: var(--ink-2); margin-bottom: 28px; text-decoration: none; }
+    .badge b { background: var(--indigo); color: #fff; border-radius: 999px; padding: 3px 10px; font-size: 12px; font-weight: 600; }
+    .hero h1 { font-size: clamp(42px, 6.6vw, 80px); font-weight: 800; letter-spacing: -0.04em; line-height: 1.02; }
+    .hero h1 .hl { color: var(--indigo); }
+    .hero h1 .dot { color: var(--coral); }
+    .hero .lead { max-width: 680px; margin: 26px auto 36px; font-size: 20px; }
+    .hero-ctas { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+    .hero-meta { margin-top: 20px; font-size: 14px; color: var(--ink-3); }
+
+    /* Product frame */
+    .frame-wrap { margin-top: 64px; position: relative; }
+    .frame { background: #fff; border-radius: 18px; border: 1px solid var(--line); box-shadow: var(--shadow-lg); overflow: hidden; }
+    .frame-bar { display: flex; align-items: center; gap: 8px; padding: 12px 16px; background: #FAFAFD; border-bottom: 1px solid var(--line); }
+    .frame-bar i { width: 11px; height: 11px; border-radius: 50%; background: #E2E3EC; }
+    .frame-bar .url { margin: 0 auto; background: #fff; border: 1px solid var(--line); border-radius: 7px; padding: 3px 40px; font-size: 12px; color: var(--ink-3); }
+    .app { display: grid; grid-template-columns: 216px 1fr; min-height: 560px; font-size: 13px; text-align: left; }
+    .side { background: var(--night); color: #B9BAD6; padding: 18px 12px; }
+    .side .acad { display: flex; align-items: center; gap: 10px; padding: 4px 8px 18px; color: #fff; font-weight: 600; font-size: 13.5px; }
+    .acad-logo { flex: none; width: 28px; height: 28px; border-radius: 8px; background: #0F766E; color: #fff; display: grid; place-items: center; font-weight: 700; font-size: 11px; letter-spacing: .02em; }
+    .side li.off { color: #7C7EA3; }
+    .side .soon, .tab .soon { margin-left: auto; font-size: 10px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; border-radius: 999px; padding: 2px 7px; background: rgba(255,122,89,.16); color: var(--coral); }
+    .tab .soon { margin-left: 2px; }
+    .side .powered { display: flex; align-items: center; gap: 6px; padding: 22px 10px 0; font-size: 11px; color: #6E7095; }
+    .side .powered img { width: 14px; filter: brightness(0) invert(.55); }
+    .side .acad img { width: 22px; filter: brightness(0) invert(1); }
+    .side ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+    .side li { display: flex; align-items: center; gap: 10px; padding: 7px 10px; border-radius: 8px; }
+    .side li svg { width: 16px; height: 16px; flex: none; opacity: .8; }
+    .side li.on { background: rgba(255,255,255,.08); color: #fff; }
+    .side .grp { font-size: 10.5px; letter-spacing: .08em; text-transform: uppercase; color: #6E7095; padding: 14px 10px 4px; }
+    .main { padding: 22px 26px; background: #FBFBFE; }
+    .main-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; gap: 12px; }
+    .main-top h4 { font-size: 18px; }
+    .main-top span { color: var(--ink-3); font-size: 12.5px; }
+    .chip { display: inline-flex; align-items: center; gap: 6px; border-radius: 999px; padding: 3px 10px; font-size: 11.5px; font-weight: 600; white-space: nowrap; }
+    .chip.green { background: var(--green-soft); color: var(--green); }
+    .chip.amber { background: var(--amber-soft); color: var(--amber); }
+    .chip.indigo { background: var(--indigo-soft); color: var(--indigo); }
+    .chip.coral { background: var(--coral-soft); color: #D9532F; }
+    .chip.grey { background: #EFF0F5; color: var(--ink-2); }
+    .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 16px; }
+    .stat { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 14px; }
+    .stat span { color: var(--ink-3); font-size: 12px; display: block; }
+    .stat b { font-size: 22px; letter-spacing: -0.02em; display: block; margin-top: 2px; }
+    .stat small { font-size: 11.5px; color: var(--ink-3); }
+    .panels { display: grid; grid-template-columns: 1.45fr 1fr; gap: 12px; }
+    .panel { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 16px; }
+    .panel h5 { margin: 0 0 12px; font-size: 13px; display: flex; justify-content: space-between; align-items: center; }
+    .panel h5 span { font-weight: 500; color: var(--ink-3); font-size: 12px; }
+    .rows { display: grid; }
+    .row { display: grid; grid-template-columns: 92px 1fr auto; gap: 12px; align-items: center; padding: 9px 0; border-top: 1px solid #F0F1F6; }
+    .row:first-child { border-top: 0; }
+    .row .t b { display: block; font-size: 13px; }
+    .row .t span { font-size: 11px; color: var(--ink-3); }
+    .row .who b { display: block; font-size: 13px; font-weight: 600; }
+    .row .who span { font-size: 11.5px; color: var(--ink-3); }
+    .stack-col { display: grid; gap: 12px; }
+    .bar { height: 7px; background: #EFF0F6; border-radius: 99px; overflow: hidden; margin-top: 6px; }
+    .bar i { display: block; height: 100%; background: var(--indigo); border-radius: 99px; }
+    .prog { display: grid; gap: 12px; }
+    .prog div > b { font-size: 12.5px; font-weight: 600; }
+    .prog div > span { float: right; font-size: 11.5px; color: var(--ink-3); }
+    .ai { background: linear-gradient(135deg, #2B2FA8, var(--indigo)); color: #fff; border: 0; }
+    .ai h5 { color: #fff; }
+    .ai h5 span { color: #C9CAF7; }
+    .ai p { font-size: 12.5px; line-height: 1.55; color: #E3E4FC; }
+    .ai .acts { display: flex; gap: 8px; margin-top: 12px; }
+    .ai .acts span { background: rgba(255,255,255,.16); border-radius: 7px; padding: 4px 10px; font-size: 11.5px; font-weight: 600; }
+    .ai .acts span:first-child { background: #fff; color: var(--indigo); }
+    .badge b { white-space: nowrap; }
+    @media (max-width: 560px) {
+      .hero { padding-top: 48px; }
+      .hero h1 br { display: none; }
+      .badge { font-size: 13px; padding: 6px 14px; }
+      .badge b { display: none; }
+      .hero .lead { font-size: 18px; }
+      .hero-ctas .btn { width: 100%; }
+      section { padding: 80px 0; }
+      .row { grid-template-columns: 96px 1fr; }
+      .row > .chip, .panel h5 span { display: none; }
+      .platform .tabs { flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; margin: 0 -24px 32px; padding: 2px 24px 6px; scrollbar-width: none; }
+      .platform .tabs::-webkit-scrollbar { display: none; }
+      .hide-sm, .att i:nth-child(-n+3) { display: none; }
+      .visual { padding: 16px; }
+      .tab { flex: none; white-space: nowrap; padding: 10px 14px; font-size: 14px; }
+    }
+    .frame-note { text-align: center; font-size: 12.5px; color: var(--ink-3); margin-top: 16px; }
+    @media (max-width: 1020px) { .app { grid-template-columns: 1fr; } .side { display: none; } }
+    @media (max-width: 760px) {
+      .stats { grid-template-columns: 1fr 1fr; }
+      .panels { grid-template-columns: 1fr; }
+      .main { padding: 16px; }
+      .frame-bar .url { padding: 3px 16px; }
+    }
+
+    /* ---------- Built for ---------- */
+    .builtfor { padding: 56px 0 24px; }
+    .builtfor p { text-align: center; font-size: 14px; font-weight: 600; color: var(--ink-3); letter-spacing: .02em; margin-bottom: 22px; }
+    .types { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+    .types span { display: inline-flex; align-items: center; gap: 10px; padding: 12px 20px; border: 1px solid var(--line); border-radius: 999px; font-weight: 600; font-size: 15px; color: var(--night); background: #fff; }
+    .types svg { width: 18px; height: 18px; color: var(--indigo); }
+
+    /* ---------- Before / after ---------- */
+    .compare { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+    @media (max-width: 860px) { .compare { grid-template-columns: 1fr; } }
+    .col { border-radius: 20px; padding: 36px; }
+    .col h3 { font-size: 22px; margin-bottom: 6px; }
+    .col > p { color: var(--ink-2); margin-bottom: 26px; }
+    .col.before { background: var(--cloud); }
+    .col.after { background: var(--night); color: #fff; position: relative; overflow: hidden; }
+    .col.after::after { content: ""; position: absolute; width: 380px; height: 380px; right: -140px; top: -160px; border-radius: 50%; background: radial-gradient(circle, rgba(143,140,242,.4), transparent 70%); }
+    .col.after > p { color: #B9BAD6; }
+    .col ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; position: relative; z-index: 1; }
+    .col li { display: flex; gap: 14px; align-items: flex-start; font-size: 16px; }
+    .col li .ic { flex: none; width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; margin-top: 1px; }
+    .col li .ic svg { width: 13px; height: 13px; }
+    .before .ic { background: #E4E5EE; color: var(--ink-3); }
+    .after .ic { background: var(--coral); color: #fff; }
+
+    /* ---------- Platform explorer ---------- */
+    .platform { background: var(--cloud); }
+    .tabs { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; margin-bottom: 40px; }
+    .tab {
+      display: inline-flex; align-items: center; gap: 10px; font: inherit; font-size: 15px; font-weight: 600; color: var(--ink-2);
+      background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 12px 18px; cursor: pointer; transition: all .15s;
+    }
+    .tab svg { width: 18px; height: 18px; }
+    .tab:hover { color: var(--night); border-color: #C9CBDD; }
+    .tab[aria-selected="true"] { background: var(--night); color: #fff; border-color: var(--night); }
+    .tabpanel { display: grid; grid-template-columns: .9fr 1.1fr; gap: 48px; align-items: center; }
+    .tabpanel[hidden] { display: none; }
+    .tabpanel > * { min-width: 0; }
+    .visual { overflow-x: auto; }
+    @media (max-width: 960px) { .tabpanel { grid-template-columns: 1fr; gap: 32px; } }
+    .soon-chip { margin-bottom: 14px; }
+    .tabpanel h3 { font-size: clamp(26px, 3vw, 34px); letter-spacing: -0.025em; margin-bottom: 14px; }
+    .tabpanel .lead { font-size: 17px; margin-bottom: 28px; }
+    .mods { display: grid; gap: 14px; }
+    .mod { display: flex; gap: 16px; padding: 18px; background: #fff; border: 1px solid var(--line); border-radius: 14px; }
+    .mod .n { flex: none; width: 40px; height: 40px; border-radius: 10px; background: var(--indigo-soft); color: var(--indigo); display: grid; place-items: center; }
+    .mod .n svg { width: 20px; height: 20px; }
+    .mod b { display: block; font-size: 16px; margin-bottom: 2px; }
+    .mod span { color: var(--ink-2); font-size: 14.5px; line-height: 1.5; display: block; }
+    .visual { background: #fff; border: 1px solid var(--line); border-radius: 18px; box-shadow: var(--shadow-lg); padding: 22px; font-size: 13px; }
+    .visual-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; gap: 10px; }
+    .visual-head b { font-size: 15px; }
+    .visual-head span { font-size: 12px; color: var(--ink-3); }
+
+    /* student profile */
+    .profile { display: flex; gap: 14px; align-items: center; padding-bottom: 16px; border-bottom: 1px solid var(--line); margin-bottom: 14px; }
+    .avatar { width: 48px; height: 48px; border-radius: 50%; background: linear-gradient(135deg, var(--lavender), var(--indigo)); color: #fff; display: grid; place-items: center; font-weight: 700; font-size: 16px; flex: none; }
+    .avatar.sm { width: 30px; height: 30px; font-size: 11px; }
+    .avatar.c2 { background: linear-gradient(135deg, #FFB199, var(--coral)); }
+    .avatar.c3 { background: linear-gradient(135deg, #7DD3B5, var(--green)); }
+    .profile b { font-size: 16px; display: block; }
+    .profile span { color: var(--ink-3); font-size: 12.5px; }
+    .profile .chip { margin-left: auto; }
+    .kv { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .kv div { background: var(--cloud); border-radius: 10px; padding: 12px; }
+    .kv span { display: block; font-size: 11.5px; color: var(--ink-3); }
+    .kv b { font-size: 13.5px; }
+    .tbl { width: 100%; border-collapse: collapse; margin-top: 14px; }
+    .tbl th { text-align: left; font-size: 11px; text-transform: uppercase; letter-spacing: .06em; color: var(--ink-3); font-weight: 600; padding: 8px 6px; border-bottom: 1px solid var(--line); }
+    .tbl td { padding: 10px 6px; border-bottom: 1px solid #F0F1F6; vertical-align: middle; }
+    .tbl tr:last-child td { border-bottom: 0; }
+    .tbl .cellwho { display: flex; align-items: center; gap: 10px; font-weight: 600; }
+    .num { text-align: right; font-variant-numeric: tabular-nums; }
+
+    /* schedule */
+    .tzs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 14px; }
+    .tz { background: var(--cloud); border-radius: 10px; padding: 10px; text-align: center; }
+    .tz.home { background: var(--indigo); color: #fff; }
+    .tz span { display: block; font-size: 11px; opacity: .75; }
+    .tz b { font-size: 16px; font-variant-numeric: tabular-nums; }
+    .att { display: flex; gap: 4px; }
+    .att i { width: 18px; height: 18px; border-radius: 5px; display: grid; place-items: center; font-style: normal; font-size: 10px; font-weight: 700; }
+    .att .p { background: var(--green-soft); color: var(--green); }
+    .att .a { background: var(--coral-soft); color: #D9532F; }
+    .att .l { background: var(--amber-soft); color: var(--amber); }
+
+    /* progress */
+    .juz { display: grid; grid-template-columns: repeat(10, 1fr); gap: 5px; margin: 6px 0 16px; }
+    .juz i { aspect-ratio: 1; border-radius: 6px; background: #EFF0F6; display: grid; place-items: center; font-style: normal; font-size: 10px; font-weight: 600; color: var(--ink-3); }
+    .juz i.d { background: var(--indigo); color: #fff; }
+    .juz i.w { background: var(--lavender); color: #fff; }
+    .legend { display: flex; gap: 16px; font-size: 11.5px; color: var(--ink-3); margin-bottom: 16px; flex-wrap: wrap; }
+    .legend span::before { content: ""; display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; background: #EFF0F6; }
+    .legend .ld::before { background: var(--indigo); }
+    .legend .lw::before { background: var(--lavender); }
+    .notes { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    @media (max-width: 560px) { .notes { grid-template-columns: 1fr; } }
+    .note { border: 1px solid var(--line); border-radius: 12px; padding: 12px; }
+    .note h6 { margin: 0 0 6px; font-size: 11px; text-transform: uppercase; letter-spacing: .06em; color: var(--ink-3); }
+    .note p { font-size: 12.5px; color: var(--ink-2); line-height: 1.5; }
+    .note.ai-n { background: var(--indigo-soft); border-color: transparent; }
+    .note.ai-n h6 { color: var(--indigo); }
+
+    /* billing */
+    .fin { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 6px; }
+    .fin div { background: var(--cloud); border-radius: 10px; padding: 12px; }
+    .fin span { display: block; font-size: 11.5px; color: var(--ink-3); }
+    .fin b { font-size: 18px; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+    @media (max-width: 480px) { .fin, .tzs { grid-template-columns: 1fr 1fr; } }
+    .visual-note { font-size: 11.5px; color: var(--ink-3); margin-top: 14px; }
+
+    /* ---------- Purpose-built ---------- */
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    @media (max-width: 960px) { .grid-3 { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 620px) { .grid-3 { grid-template-columns: 1fr; } }
+    .card { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 30px; transition: border-color .2s, transform .2s, box-shadow .2s; }
+    .card:hover { border-color: #D3D5E6; box-shadow: 0 16px 32px -24px rgba(20,21,43,.25); }
+    .card h3 { font-size: 19px; margin: 18px 0 10px; }
+    .card p { color: var(--ink-2); font-size: 15.5px; }
+    .icon { width: 46px; height: 46px; border-radius: 12px; display: grid; place-items: center; background: var(--indigo-soft); color: var(--indigo); }
+    .icon.coral { background: var(--coral-soft); color: var(--coral); }
+    .icon svg { width: 22px; height: 22px; }
+
+    /* ---------- AI ---------- */
+    .ai-sec { background: var(--night); color: #fff; position: relative; overflow: hidden; }
+    .ai-sec::before { content: ""; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(700px 500px at 100% 0%, rgba(58,63,216,.5), transparent 65%), radial-gradient(500px 400px at 0% 100%, rgba(255,122,89,.14), transparent 60%); }
+    .ai-sec .wrap { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; }
+    @media (max-width: 960px) { .ai-sec .wrap { grid-template-columns: 1fr; gap: 40px; } }
+    .ai-sec .eyebrow { color: var(--lavender); }
+    .ai-sec .lead { color: #C3C4DF; margin-top: 18px; }
+    .ai-steps { list-style: none; padding: 0; margin: 32px 0 0; display: grid; gap: 18px; }
+    .ai-steps li { display: flex; gap: 16px; }
+    .ai-steps li > span { flex: none; width: 32px; height: 32px; border-radius: 50%; border: 1px solid rgba(255,255,255,.25); display: grid; place-items: center; font-weight: 700; font-size: 14px; }
+    .ai-steps b { display: block; font-size: 16px; }
+    .ai-steps p { color: #B9BAD6; font-size: 15px; }
+    .flow { display: grid; gap: 14px; }
+    .flow .box { background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.12); border-radius: 16px; padding: 20px; }
+    .flow .box h6 { margin: 0 0 10px; font-size: 11.5px; letter-spacing: .08em; text-transform: uppercase; color: #9FA0C8; display: flex; align-items: center; gap: 8px; }
+    .flow .box p { font-size: 14.5px; color: #E3E4F5; line-height: 1.6; }
+    .flow .box.out { background: #fff; color: var(--night); border: 0; box-shadow: 0 30px 60px -20px rgba(0,0,0,.5); }
+    .flow .box.out h6 { color: var(--indigo); }
+    .flow .box.out p { color: var(--ink-2); }
+    .flow .box.out p + p { margin-top: 10px; }
+    .rep-brand { display: flex; align-items: center; gap: 12px; padding-bottom: 14px; margin-bottom: 14px; border-bottom: 1px solid var(--line); }
+    .rep-brand .acad-logo { width: 36px; height: 36px; font-size: 12px; }
+    .rep-brand b { display: block; font-size: 15px; color: var(--night); }
+    .rep-brand span:not(.acad-logo) { font-size: 12.5px; color: var(--ink-3); }
+    .flow .arrow { display: grid; place-items: center; color: var(--lavender); }
+    .flow .arrow svg { width: 22px; height: 22px; }
+    .spark { width: 14px; height: 14px; }
+
+    /* ---------- Visibility ---------- */
+    .vis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+    @media (max-width: 960px) { .vis { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 560px) { .vis { grid-template-columns: 1fr; } }
+    .q { padding: 28px; border-radius: var(--radius); background: var(--cloud); }
+    .q h3 { font-size: 18px; margin-bottom: 10px; }
+    .q p { color: var(--ink-2); font-size: 15px; }
+    .q .qmark { font-size: 13px; font-weight: 700; color: var(--indigo); margin-bottom: 14px; display: block; }
+
+    /* ---------- Roles ---------- */
+    .roles { background: var(--cloud); }
+    .role-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    @media (max-width: 900px) { .role-grid { grid-template-columns: 1fr; } }
+    .role { background: #fff; border: 1px solid var(--line); border-radius: 20px; padding: 32px; }
+    .role .who { font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--coral); margin-bottom: 12px; display: block; }
+    .role h3 { font-size: 22px; margin-bottom: 18px; }
+    .role ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+    .role li { display: flex; gap: 10px; color: var(--ink-2); font-size: 15px; }
+    .role li::before { content: ""; flex: none; width: 18px; height: 18px; margin-top: 3px; border-radius: 50%;
+      background: var(--indigo-soft) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%233A3FD8' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5L20 7'/%3E%3C/svg%3E") center/11px no-repeat; }
+
+    /* ---------- Early access ---------- */
+    .early { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: start; }
+    @media (max-width: 960px) { .early { grid-template-columns: 1fr; gap: 40px; } }
+    .early .lead { margin-top: 18px; }
+    .why { list-style: none; padding: 0; margin: 32px 0 0; display: grid; gap: 20px; }
+    .why li { display: flex; gap: 16px; }
+    .why .icon { width: 40px; height: 40px; flex: none; border-radius: 10px; }
+    .why .icon svg { width: 20px; height: 20px; }
+    .why b { display: block; font-size: 16px; }
+    .why p { color: var(--ink-2); font-size: 15px; }
+    .form-card { background: #fff; border: 1px solid var(--line); border-radius: 20px; padding: 36px; box-shadow: var(--shadow-lg); }
+    .form-card h3 { font-size: 22px; margin-bottom: 6px; }
+    .form-card > p { color: var(--ink-2); font-size: 15px; margin-bottom: 24px; }
+    .field { margin-bottom: 16px; }
+    .field label { display: block; font-size: 14px; font-weight: 600; margin-bottom: 6px; }
+    .field label small { font-weight: 400; color: var(--ink-3); }
+    .field input, .field select {
+      width: 100%; font: inherit; font-size: 15px; padding: 12px 14px; border-radius: 10px; border: 1px solid var(--line); background: #fff; color: var(--night);
+      appearance: none; -webkit-appearance: none;
+    }
+    .field select { background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%237A7C96' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") right 12px center/18px no-repeat; padding-right: 40px; }
+    .field input:focus, .field select:focus { border-color: var(--indigo); }
+    .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    @media (max-width: 520px) { .field-row { grid-template-columns: 1fr; } .form-card { padding: 26px; } }
+    .form-card .btn { width: 100%; margin-top: 6px; }
+    .form-msg { font-size: 14px; font-weight: 600; margin-top: 14px; min-height: 1.4em; }
+    .form-msg.ok { color: var(--green); }
+    .form-msg.err { color: #C2412B; }
+    .form-fine { font-size: 13px; color: var(--ink-3); margin-top: 10px; }
+
+    /* ---------- FAQ ---------- */
+    .faq-sec { background: var(--cloud); }
+    .faq-grid { display: grid; grid-template-columns: .8fr 1.2fr; gap: 64px; }
+    @media (max-width: 900px) { .faq-grid { grid-template-columns: 1fr; gap: 24px; } }
+    .faq-grid .lead { margin-top: 16px; font-size: 17px; }
+    details { border-bottom: 1px solid var(--line); padding: 22px 0; }
+    details:first-child { padding-top: 0; }
+    summary { cursor: pointer; font-weight: 600; font-size: 17px; list-style: none; display: flex; justify-content: space-between; gap: 16px; }
+    summary::-webkit-details-marker { display: none; }
+    summary::after { content: "+"; color: var(--indigo); font-size: 24px; line-height: 1; font-weight: 400; transition: transform .2s; flex: none; }
+    details[open] summary::after { transform: rotate(45deg); }
+    details p { color: var(--ink-2); margin-top: 12px; font-size: 16px; }
+
+    /* ---------- Final CTA ---------- */
+    .final { background: var(--night); color: #fff; text-align: center; position: relative; overflow: hidden; padding: 120px 0; }
+    .final::before { content: ""; position: absolute; inset: 0; background: radial-gradient(800px 400px at 50% 0%, rgba(58,63,216,.6), transparent 70%); }
+    .final .wrap { position: relative; }
+    .final h2 { font-size: clamp(36px, 5.2vw, 64px); letter-spacing: -0.035em; }
+    .final h2 .dot { color: var(--coral); }
+    .final .lead { color: #C3C4DF; max-width: 600px; margin: 20px auto 36px; }
+    .final .btn-primary { background: var(--coral); box-shadow: 0 10px 24px -10px rgba(255,122,89,.7); }
+    .final .btn-primary:hover { background: #F2643F; }
+    .final .btn-ghost { background: transparent; color: #fff; border-color: rgba(255,255,255,.25); }
+    .final .btn-ghost:hover { border-color: rgba(255,255,255,.5); }
+
+    footer { background: var(--night); color: #9FA0C8; border-top: 1px solid rgba(255,255,255,.08); padding: 48px 0; font-size: 14px; }
+    .foot { display: flex; justify-content: space-between; gap: 32px; flex-wrap: wrap; align-items: center; }
+    footer img { height: 30px; width: auto; }
+    footer a { color: #DCDDF0; text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+    .foot-links { display: flex; gap: 18px; flex-wrap: wrap; align-items: center; }
+    .hp { position: absolute; left: -10000px; top: auto; width: 1px; height: 1px; overflow: hidden; }
+    .meaning { display: flex; align-items: center; gap: 12px; }
+    .meaning .arabic { font-size: 22px; color: #fff; }
+
+    /* ---------- Reveal ---------- */
+    @media (prefers-reduced-motion: no-preference) {
+      .js .reveal { opacity: 0; transform: translateY(18px); transition: opacity .6s ease, transform .6s ease; }
+      .js .reveal.in { opacity: 1; transform: none; }
+    }
+  </style>
+  <script>document.documentElement.classList.add("js");</script>
+</head>
+<body>
+
+<!-- Icon sprite -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-dash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></symbol>
+    <symbol id="i-student" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
+    <symbol id="i-class" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5V5a2 2 0 0 1 2-2h14v15H6a2 2 0 0 0-2 2z"/><path d="M8 7h8M8 11h6"/></symbol>
+    <symbol id="i-teacher" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4h6v7h-6"/></symbol>
+    <symbol id="i-cal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4h7a3 3 0 0 1 3 3v14a2 2 0 0 0-2-2H2z"/><path d="M22 4h-7a3 3 0 0 0-3 3v14a2 2 0 0 1 2-2h8z"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z"/></symbol>
+    <symbol id="i-bill" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v16l3-2 3 2 3-2 3 2 3-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></symbol>
+    <symbol id="i-pay" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="13" rx="2"/><circle cx="12" cy="12.5" r="2.5"/><path d="M6 10v5M18 10v5"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+    <symbol id="i-ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></symbol>
+    <symbol id="i-mosque" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V11a8 8 0 0 1 16 0v10"/><path d="M2 21h20M10 21v-4a2 2 0 0 1 4 0v4"/></symbol>
+    <symbol id="i-lang" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h9M8.5 3v2M6 5c0 4 3 7 6 8M11 5c0 4-3 8-7 9"/><path d="M13 21l4-9 4 9M14.5 18h5"/></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l10 5-10 5L2 7z"/><path d="M2 12l10 5 10-5M2 17l10 5 10-5"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></symbol>
+    <symbol id="i-brand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22a10 10 0 1 1 10-10c0 2.5-2 3.5-4 3.5h-2a2 2 0 0 0-1.5 3.3A2 2 0 0 1 12 22z"/><circle cx="7.5" cy="10.5" r="1"/><circle cx="12" cy="7" r="1"/><circle cx="16.5" cy="10.5" r="1"/></symbol>
+    <symbol id="i-hand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3 6 6 .9-4.5 4.3 1 6.3L12 16.6 6.5 19.5l1-6.3L3 8.9 9 8z"/></symbol>
+  </defs>
+</svg>
+
+<nav class="nav" id="nav" aria-label="Main">
+  <div class="wrap nav-inner">
+    <a class="logo" href="#top" aria-label="SirajOS home"><img src="assets/sirajos-logo-horizontal.svg" alt="SirajOS" width="115" height="34"></a>
+    <ul class="nav-links">
+      <li><a href="#platform">Platform</a></li>
+      <li><a href="#built-for">Why SirajOS</a></li>
+      <li><a href="#ai">AI reports</a></li>
+      <li><a href="#faq">FAQ</a></li>
+    </ul>
+    <div class="nav-cta">
+      <a class="btn btn-primary" href="#early-access">Request early access</a>
+      <button class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+  <div class="mobile-menu" id="mobile-menu">
+    <a href="#platform">Platform</a>
+    <a href="#built-for">Why SirajOS</a>
+    <a href="#ai">AI reports</a>
+    <a href="#faq">FAQ</a>
+    <a class="btn btn-primary" href="#early-access">Request early access</a>
+  </div>
+</nav>
+
+<main id="top">
+
+<!-- ================= HERO ================= -->
+<header class="hero">
+  <div class="wrap">
+    <div class="hero-copy">
+      <a class="badge" href="#early-access"><b>Early access</b> Onboarding academies from January 2027</a>
+      <h1>Run your academy <br>from <span class="hl">one platform</span><span class="dot">.</span></h1>
+      <p class="lead">SirajOS is the academy management system built for Islamic education. Students, classes, timetables, attendance, Qur'an progress and parent reports, all in one place and under your academy's name. Less admin. More teaching.</p>
+      <div class="hero-ctas">
+        <a class="btn btn-primary" href="#early-access">Request early access <svg><use href="#i-arrow"/></svg></a>
+        <a class="btn btn-ghost" href="#platform">Explore the platform</a>
+      </div>
+      <p class="hero-meta">For Qur'an academies, Islamic institutes and Arabic schools</p>
+    </div>
+
+    <div class="frame-wrap reveal">
+      <div class="frame" role="img" aria-label="Preview of the SirajOS dashboard showing today's classes across time zones, attendance, Qur'an memorization progress and an AI-drafted progress report, under the academy's own name and logo.">
+        <div class="frame-bar"><i></i><i></i><i></i><span class="url">app.sirajos.com</span></div>
+        <div class="app">
+          <aside class="side">
+            <div class="acad"><span class="acad-logo">YA</span>Your Academy</div>
+            <ul>
+              <li class="on"><svg><use href="#i-dash"/></svg>Dashboard</li>
+              <li class="grp">Academy</li>
+              <li><svg><use href="#i-student"/></svg>Students</li>
+              <li><svg><use href="#i-class"/></svg>Classes</li>
+              <li><svg><use href="#i-teacher"/></svg>Teachers</li>
+              <li class="grp">Teaching</li>
+              <li><svg><use href="#i-cal"/></svg>Schedule</li>
+              <li><svg><use href="#i-check"/></svg>Attendance</li>
+              <li><svg><use href="#i-book"/></svg>Progress</li>
+              <li><svg><use href="#i-spark"/></svg>AI reports</li>
+              <li class="grp">Finance</li>
+              <li class="off"><svg><use href="#i-bill"/></svg>Billing<span class="soon">Soon</span></li>
+              <li class="off"><svg><use href="#i-pay"/></svg>Payroll<span class="soon">Soon</span></li>
+            </ul>
+            <div class="powered"><img src="assets/sirajos-mark-indigo.svg" alt="">Powered by SirajOS</div>
+          </aside>
+          <div class="main">
+            <div class="main-top">
+              <div><h4>Assalamu alaikum, Amina</h4><span>Saturday, 12 December · Academy time GMT</span></div>
+              <span class="chip indigo">This week</span>
+            </div>
+            <div class="stats">
+              <div class="stat"><span>Active students</span><b>214</b><small>across 9 countries</small></div>
+              <div class="stat"><span>Classes today</span><b>38</b><small>12 teachers</small></div>
+              <div class="stat"><span>Attendance</span><b>94%</b><small>this week</small></div>
+              <div class="stat"><span>Reports to review</span><b>12</b><small>for December</small></div>
+            </div>
+            <div class="panels">
+              <div class="panel">
+                <h5>Today's classes <span>Shown in academy &amp; student time</span></h5>
+                <div class="rows">
+                  <div class="row"><div class="t"><b>16:00</b><span>11:00 New York</span></div><div class="who"><b>Yusuf A. · Hifz</b><span>Ustadh Bilal · Al-Mulk 67:1–15</span></div><span class="chip green">Present</span></div>
+                  <div class="row"><div class="t"><b>16:30</b><span>18:30 Cairo</span></div><div class="who"><b>Arabic Level 2 · Group B</b><span>Ustadha Huda · 6 students</span></div><span class="chip indigo">Live</span></div>
+                  <div class="row"><div class="t"><b>17:00</b><span>17:00 London</span></div><div class="who"><b>Maryam K. · Tajweed</b><span>Ustadha Safiya · Rules of noon sakinah</span></div><span class="chip grey">Upcoming</span></div>
+                  <div class="row"><div class="t"><b>18:00</b><span>13:00 Toronto</span></div><div class="who"><b>Ibrahim S. · Qaida</b><span>Ustadh Omar · Lesson 14</span></div><span class="chip grey">Upcoming</span></div>
+                </div>
+              </div>
+              <div class="stack-col">
+                <div class="panel">
+                  <h5>Hifz progress <span>This term</span></h5>
+                  <div class="prog">
+                    <div><b>Yusuf A.</b><span>Juz 29 · 62%</span><div class="bar"><i style="width:62%"></i></div></div>
+                    <div><b>Aisha R.</b><span>Juz 30 · 88%</span><div class="bar"><i style="width:88%"></i></div></div>
+                    <div><b>Zayd M.</b><span>Juz 1 · 35%</span><div class="bar"><i style="width:35%"></i></div></div>
+                  </div>
+                </div>
+                <div class="panel ai">
+                  <h5>AI progress report <span>Draft</span></h5>
+                  <p>"Yusuf memorized Al-Mulk 1–15 this month with steady revision of Juz 30. His makharij are improving; next we focus on…"</p>
+                  <div class="acts"><span>Review</span><span>Send to parent</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <p class="frame-note">Product preview with sample data</p>
+    </div>
+  </div>
+</header>
+
+<!-- ================= BUILT FOR ================= -->
+<section class="builtfor" aria-label="Who SirajOS is for">
+  <div class="wrap">
+    <p>Purpose-built for Islamic education institutions</p>
+    <div class="types">
+      <span><svg><use href="#i-book"/></svg>Online Qur'an academies</span>
+      <span><svg><use href="#i-mosque"/></svg>Islamic education institutes</span>
+      <span><svg><use href="#i-lang"/></svg>Arabic language schools</span>
+      <span><svg><use href="#i-globe"/></svg>Online Islamic studies academies</span>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PROBLEM ================= -->
+<section id="why">
+  <div class="wrap">
+    <div class="section-head center reveal">
+      <span class="eyebrow">The problem</span>
+      <h2>Your academy has grown. Your tools haven't.</h2>
+      <p class="lead">Students in one country, teachers in another, schedules in a spreadsheet, attendance in a group chat, progress in a teacher's notebook. Running an academy this way costs you hours every week.</p>
+    </div>
+    <div class="compare">
+      <div class="col before reveal">
+        <h3>Running on scattered tools</h3>
+        <p>What most academies are managing today</p>
+        <ul>
+          <li><span class="ic"><svg><use href="#i-x"/></svg></span>Student details spread across spreadsheets, forms and message threads</li>
+          <li><span class="ic"><svg><use href="#i-x"/></svg></span>Converting class times between time zones by hand, and getting it wrong</li>
+          <li><span class="ic"><svg><use href="#i-x"/></svg></span>Memorization progress that lives with one teacher and leaves with them</li>
+          <li><span class="ic"><svg><use href="#i-x"/></svg></span>No reliable record of who attended which class</li>
+          <li><span class="ic"><svg><use href="#i-x"/></svg></span>Parents asking how their child is doing, and no time to write it up</li>
+        </ul>
+      </div>
+      <div class="col after reveal">
+        <h3>Running on SirajOS</h3>
+        <p>One platform for the whole institution</p>
+        <ul>
+          <li><span class="ic"><svg><use href="#i-ok"/></svg></span>One profile for every student: enrollment, classes, attendance and progress</li>
+          <li><span class="ic"><svg><use href="#i-ok"/></svg></span>A schedule built for academies whose students and teachers span time zones</li>
+          <li><span class="ic"><svg><use href="#i-ok"/></svg></span>Qur'an memorization, reading and recitation progress recorded at the academy level</li>
+          <li><span class="ic"><svg><use href="#i-ok"/></svg></span>Attendance marked by teachers for every class</li>
+          <li><span class="ic"><svg><use href="#i-ok"/></svg></span>Monthly parent reports drafted by AI, with your academy's name and logo</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PLATFORM ================= -->
+<section class="platform" id="platform">
+  <div class="wrap">
+    <div class="section-head center reveal">
+      <span class="eyebrow">The platform</span>
+      <h2>The core of your academy, in one place</h2>
+      <p class="lead">Everything you need to run your classes, follow every student's progress and keep parents informed. Billing and teacher payroll are coming next.</p>
+    </div>
+
+    <div class="tabs" role="tablist" aria-label="Platform areas">
+      <button class="tab" role="tab" id="tab-people" aria-controls="panel-people" aria-selected="true"><svg><use href="#i-student"/></svg>People &amp; classes</button>
+      <button class="tab" role="tab" id="tab-time" aria-controls="panel-time" aria-selected="false" tabindex="-1"><svg><use href="#i-cal"/></svg>Scheduling &amp; attendance</button>
+      <button class="tab" role="tab" id="tab-progress" aria-controls="panel-progress" aria-selected="false" tabindex="-1"><svg><use href="#i-book"/></svg>Progress &amp; reporting</button>
+      <button class="tab" role="tab" id="tab-finance" aria-controls="panel-finance" aria-selected="false" tabindex="-1"><svg><use href="#i-bill"/></svg>Billing &amp; payroll <span class="soon">Soon</span></button>
+    </div>
+
+    <!-- People -->
+    <div class="tabpanel" role="tabpanel" id="panel-people" aria-labelledby="tab-people">
+      <div>
+        <h3>Know every student, teacher and class</h3>
+        <p class="lead">Replace the spreadsheets with a single, organized record of your institution.</p>
+        <div class="mods">
+          <div class="mod"><div class="n"><svg><use href="#i-student"/></svg></div><div><b>Student management</b><span>Student profiles and enrollment, with each student's classes, attendance and progress in one place.</span></div></div>
+          <div class="mod"><div class="n"><svg><use href="#i-class"/></svg></div><div><b>Class management</b><span>Organize courses, classes and groups the way your academy is structured.</span></div></div>
+          <div class="mod"><div class="n"><svg><use href="#i-teacher"/></svg></div><div><b>Teacher management</b><span>Teacher profiles, class assignments and day-to-day administration.</span></div></div>
+        </div>
+      </div>
+      <div class="visual" aria-hidden="true">
+        <div class="profile">
+          <div class="avatar">AR</div>
+          <div><b>Aisha Rahman</b><span>Student · Enrolled Sep 2026</span></div>
+          <span class="chip green">Active</span>
+        </div>
+        <div class="kv">
+          <div><span>Course</span><b>Hifz Programme</b></div>
+          <div><span>Class</span><b>One-to-one · 4× weekly</b></div>
+          <div><span>Teacher</span><b>Ustadha Safiya</b></div>
+          <div><span>Current juz</span><b>Juz 30</b></div>
+        </div>
+        <table class="tbl">
+          <thead><tr><th>Teacher</th><th>Classes</th><th class="num">Students</th></tr></thead>
+          <tbody>
+            <tr><td><div class="cellwho"><span class="avatar sm c2">SF</span>Ustadha Safiya</div></td><td>Hifz · Tajweed</td><td class="num">18</td></tr>
+            <tr><td><div class="cellwho"><span class="avatar sm">BL</span>Ustadh Bilal</div></td><td>Hifz · Qaida</td><td class="num">22</td></tr>
+            <tr><td><div class="cellwho"><span class="avatar sm c3">HD</span>Ustadha Huda</div></td><td>Arabic L1–L3</td><td class="num">31</td></tr>
+          </tbody>
+        </table>
+        <p class="visual-note">Sample data</p>
+      </div>
+    </div>
+
+    <!-- Time -->
+    <div class="tabpanel" role="tabpanel" id="panel-time" aria-labelledby="tab-time" hidden>
+      <div>
+        <h3>Schedule across time zones. Track every class.</h3>
+        <p class="lead">Your academy keeps its own clock. Families and teachers keep theirs.</p>
+        <div class="mods">
+          <div class="mod"><div class="n"><svg><use href="#i-clock"/></svg></div><div><b>Scheduling</b><span>Plan classes for students and teachers in different time zones without the mental arithmetic.</span></div></div>
+          <div class="mod"><div class="n"><svg><use href="#i-check"/></svg></div><div><b>Attendance</b><span>Teachers mark each class present, late or absent, so you always know who's attending.</span></div></div>
+        </div>
+      </div>
+      <div class="visual" aria-hidden="true">
+        <div class="visual-head"><b>Hifz · Yusuf A. with Ustadh Bilal</b><span>Mon · Wed · Fri</span></div>
+        <div class="tzs">
+          <div class="tz home"><span>Academy</span><b>16:00</b></div>
+          <div class="tz"><span>New York</span><b>11:00</b></div>
+          <div class="tz"><span>Cairo</span><b>18:00</b></div>
+          <div class="tz"><span>Karachi</span><b>21:00</b></div>
+        </div>
+        <table class="tbl">
+          <thead><tr><th>Student</th><th>Recent classes</th><th class="num">This term</th></tr></thead>
+          <tbody>
+            <tr><td><div class="cellwho"><span class="avatar sm">YA</span>Yusuf A.</div></td><td><div class="att"><i class="p">P</i><i class="p">P</i><i class="p">P</i><i class="l">L</i><i class="p">P</i><i class="p">P</i><i class="p">P</i><i class="p">P</i></div></td><td class="num">100%</td></tr>
+            <tr><td><div class="cellwho"><span class="avatar sm c2">MK</span>Maryam K.</div></td><td><div class="att"><i class="p">P</i><i class="p">P</i><i class="a">A</i><i class="p">P</i><i class="p">P</i><i class="p">P</i><i class="p">P</i><i class="p">P</i></div></td><td class="num">88%</td></tr>
+            <tr><td><div class="cellwho"><span class="avatar sm c3">IS</span>Ibrahim S.</div></td><td><div class="att"><i class="p">P</i><i class="a">A</i><i class="p">P</i><i class="a">A</i><i class="p">P</i><i class="a">A</i><i class="p">P</i><i class="p">P</i></div></td><td class="num">63%</td></tr>
+          </tbody>
+        </table>
+        <p class="visual-note">Sample data · P present · L late · A absent</p>
+      </div>
+    </div>
+
+    <!-- Progress -->
+    <div class="tabpanel" role="tabpanel" id="panel-progress" aria-labelledby="tab-progress" hidden>
+      <div>
+        <h3>See how every student is really progressing</h3>
+        <p class="lead">Track the learning that matters in Islamic education, and keep parents informed without the paperwork.</p>
+        <div class="mods">
+          <div class="mod"><div class="n"><svg><use href="#i-book"/></svg></div><div><b>Academic progress</b><span>Qur'an memorization, reading, recitation and overall learning progress for each student.</span></div></div>
+          <div class="mod"><div class="n"><svg><use href="#i-spark"/></svg></div><div><b>AI reporting</b><span>Monthly progress reports for parents, drafted by AI from what teachers record, with your academy's name and logo.</span></div></div>
+        </div>
+      </div>
+      <div class="visual" aria-hidden="true">
+        <div class="visual-head"><b>Aisha Rahman · Memorization</b><span>Hifz Programme</span></div>
+        <div class="juz">
+          <i>1</i><i>2</i><i>3</i><i>4</i><i>5</i><i>6</i><i>7</i><i>8</i><i>9</i><i>10</i>
+          <i>11</i><i>12</i><i>13</i><i>14</i><i>15</i><i>16</i><i>17</i><i>18</i><i>19</i><i>20</i>
+          <i>21</i><i>22</i><i>23</i><i>24</i><i>25</i><i>26</i><i>27</i><i>28</i><i class="d">29</i><i class="w">30</i>
+        </div>
+        <div class="legend"><span class="ld">Memorized</span><span class="lw">In progress</span><span>Not started</span></div>
+        <div class="notes">
+          <div class="note"><h6>Teacher notes</h6><p>An-Naba done. Strong fluency. Watch elongation (madd) in longer ayat. Revise Juz 29 weekly.</p></div>
+          <div class="note ai-n"><h6>AI draft for parents</h6><p>Aisha completed Surah An-Naba this week and is reciting with growing confidence. We're focusing on…</p></div>
+        </div>
+        <p class="visual-note">Sample data</p>
+      </div>
+    </div>
+
+    <!-- Finance -->
+    <div class="tabpanel" role="tabpanel" id="panel-finance" aria-labelledby="tab-finance" hidden>
+      <div>
+        <span class="chip coral soon-chip">Coming soon</span>
+        <h3>Get paid on time. Pay your teachers right.</h3>
+        <p class="lead">A clear picture of the money coming in and going out of your academy. These are the next modules we're building, shaped with our early-access academies.</p>
+        <div class="mods">
+          <div class="mod"><div class="n"><svg><use href="#i-bill"/></svg></div><div><b>Billing &amp; payments</b><span>Tuition invoices, payment tracking and outstanding balances for every family.</span></div></div>
+          <div class="mod"><div class="n"><svg><use href="#i-pay"/></svg></div><div><b>Teacher payroll</b><span>Teacher compensation and payment records, kept with the rest of your operations.</span></div></div>
+        </div>
+      </div>
+      <div class="visual" aria-hidden="true">
+        <div class="visual-head"><b>December billing</b><span>Tuition</span></div>
+        <div class="fin">
+          <div><span>Invoiced</span><b>$18,640</b></div>
+          <div><span>Collected</span><b>$15,220</b></div>
+          <div><span>Outstanding</span><b style="color:#D9532F">$3,420</b></div>
+        </div>
+        <table class="tbl">
+          <thead><tr><th>Family</th><th class="hide-sm">Invoice</th><th class="num">Amount</th><th class="num">Status</th></tr></thead>
+          <tbody>
+            <tr><td><div class="cellwho"><span class="avatar sm">RA</span>Rahman</div></td><td class="hide-sm">INV-1042</td><td class="num">$240</td><td class="num"><span class="chip green">Paid</span></td></tr>
+            <tr><td><div class="cellwho"><span class="avatar sm c2">KH</span>Khan</div></td><td class="hide-sm">INV-1043</td><td class="num">$180</td><td class="num"><span class="chip amber">Due 15 Dec</span></td></tr>
+            <tr><td><div class="cellwho"><span class="avatar sm c3">SA</span>Saleh</div></td><td class="hide-sm">INV-1037</td><td class="num">$320</td><td class="num"><span class="chip coral">Overdue</span></td></tr>
+          </tbody>
+        </table>
+        <p class="visual-note">Preview of an upcoming module · Sample data</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PURPOSE BUILT ================= -->
+<section id="built-for">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Why SirajOS</span>
+      <h2>Not a generic school system. Built for how Islamic academies actually work.</h2>
+      <p class="lead">General school software wasn't designed for one-to-one hifz classes, teachers on three continents, or progress measured in juz and surahs. SirajOS was.</p>
+    </div>
+    <div class="grid-3">
+      <div class="card reveal">
+        <div class="icon"><svg><use href="#i-book"/></svg></div>
+        <h3>Qur'an progress, built in</h3>
+        <p>Track memorization, reading and recitation the way your teachers already think about it, not as a generic grade column.</p>
+      </div>
+      <div class="card reveal">
+        <div class="icon coral"><svg><use href="#i-globe"/></svg></div>
+        <h3>Made for global academies</h3>
+        <p>Designed for institutions whose students and teachers live in different countries and time zones.</p>
+      </div>
+      <div class="card reveal">
+        <div class="icon"><svg><use href="#i-layers"/></svg></div>
+        <h3>One-to-one and group classes</h3>
+        <p>Organize individual hifz students, Arabic groups and full courses side by side, in the structure your academy uses.</p>
+      </div>
+      <div class="card reveal">
+        <div class="icon coral"><svg><use href="#i-spark"/></svg></div>
+        <h3>AI that saves teachers time</h3>
+        <p>Turn short teacher notes into clear progress reports for parents, so communication happens without adding to anyone's workload.</p>
+      </div>
+      <div class="card reveal">
+        <div class="icon"><svg><use href="#i-eye"/></svg></div>
+        <h3>Visibility for owners</h3>
+        <p>See attendance and progress across the whole academy, instead of asking each teacher or opening five files.</p>
+      </div>
+      <div class="card reveal">
+        <div class="icon coral"><svg><use href="#i-brand"/></svg></div>
+        <h3>Under your academy's name</h3>
+        <p>When your team logs in, they see your academy's name and logo, and so do families on every progress report. Your academy stays front and centre.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= AI ================= -->
+<section class="ai-sec" id="ai">
+  <div class="wrap">
+    <div class="reveal">
+      <span class="eyebrow">AI reporting</span>
+      <h2>Parents stay informed. Teachers stay teaching.</h2>
+      <p class="lead">Regular progress updates keep families confident in your academy, but writing them takes hours. SirajOS uses AI to draft them from what your teachers already record.</p>
+      <ol class="ai-steps">
+        <li><span>1</span><div><b>Teachers record the essentials</b><p>Attendance, what was covered, and a few quick notes after each class.</p></div></li>
+        <li><span>2</span><div><b>SirajOS drafts the report</b><p>A clear, warm summary of the student's progress, written for parents.</p></div></li>
+        <li><span>3</span><div><b>Your academy shares it</b><p>Review the draft and send it to the family, with your academy's name and logo on it.</p></div></li>
+      </ol>
+    </div>
+    <div class="flow reveal" aria-hidden="true">
+      <div class="box">
+        <h6>Teacher notes · Ustadh Bilal</h6>
+        <p>Al-Mulk 1–15 memorized. Good revision of Juz 30. Makharij improving, still mixing ح/ه sometimes. 1 class missed (travel).</p>
+      </div>
+      <div class="arrow"><svg><use href="#i-down"/></svg></div>
+      <div class="box out">
+        <div class="rep-brand"><span class="acad-logo">YA</span><div><b>Your Academy</b><span>Monthly progress report · December</span></div></div>
+        <h6><svg class="spark"><use href="#i-spark"/></svg>AI draft, ready to review</h6>
+        <p><strong>Assalamu alaikum, Yusuf's family.</strong> This month Yusuf memorized the first fifteen ayat of Surah Al-Mulk and kept up steady revision of Juz 30, mashaAllah.</p>
+        <p>His pronunciation is improving well. We are now working on clearly distinguishing ḥā' (ح) from hā' (ه). He attended all classes but one, missed for travel.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= VISIBILITY ================= -->
+<section>
+  <div class="wrap">
+    <div class="section-head center reveal">
+      <span class="eyebrow">Visibility &amp; control</span>
+      <h2>The answers you need, without the digging</h2>
+      <p class="lead">When everything lives in one platform, the questions that used to take an afternoon take a glance.</p>
+    </div>
+    <div class="vis">
+      <div class="q reveal"><span class="qmark">Attendance</span><h3>Who has been missing classes?</h3><p>Spot attendance problems early, before a student quietly drifts away.</p></div>
+      <div class="q reveal"><span class="qmark">Progress</span><h3>Who is falling behind in hifz?</h3><p>See every student's memorization and recitation progress in one view.</p></div>
+      <div class="q reveal"><span class="qmark">Teachers</span><h3>Who is teaching whom, and when?</h3><p>See every teacher's classes and students at a glance, in your academy's time.</p></div>
+      <div class="q reveal"><span class="qmark">Reports</span><h3>How did each student do this month?</h3><p>Get a clear summary of every student's month, ready to share with their parents.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ROLES ================= -->
+<section class="roles">
+  <div class="wrap">
+    <div class="section-head center reveal">
+      <span class="eyebrow">For your whole team</span>
+      <h2>One platform, everyone on the same page</h2>
+    </div>
+    <div class="role-grid">
+      <div class="role reveal">
+        <span class="who">Academy owners</span>
+        <h3>Run the institution with confidence</h3>
+        <ul>
+          <li>A clear view of students, teachers and progress</li>
+          <li>Less time on administration, more on growing the academy</li>
+          <li>Information that stays with the academy, not in personal files</li>
+        </ul>
+      </div>
+      <div class="role reveal">
+        <span class="who">Administrators</span>
+        <h3>Spend less time on busywork</h3>
+        <ul>
+          <li>Enrollment, classes and schedules in one system</li>
+          <li>No more converting time zones by hand</li>
+          <li>Parent reports drafted for review, not written from scratch</li>
+        </ul>
+      </div>
+      <div class="role reveal">
+        <span class="who">Teachers</span>
+        <h3>Focus on teaching</h3>
+        <ul>
+          <li>Their classes and students, organized for them</li>
+          <li>Attendance and progress recorded in one place</li>
+          <li>Parent reports drafted for them by AI</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= EARLY ACCESS ================= -->
+<section id="early-access">
+  <div class="wrap early">
+    <div class="reveal">
+      <span class="eyebrow">Early access</span>
+      <h2>Be one of the first academies on SirajOS</h2>
+      <p class="lead">We're opening SirajOS to a small group of academies starting January 2027. Tell us about your institution and we'll be in touch.</p>
+      <ul class="why">
+        <li><span class="icon"><svg><use href="#i-hand"/></svg></span><div><b>Shape the product</b><p>Early academies help decide what we build next, starting with billing and teacher payroll.</p></div></li>
+        <li><span class="icon coral"><svg><use href="#i-chat"/></svg></span><div><b>Talk to the people building it</b><p>Direct access to the SirajOS team, not a ticket queue.</p></div></li>
+        <li><span class="icon"><svg><use href="#i-clock"/></svg></span><div><b>Get started first</b><p>Early access before SirajOS opens more widely.</p></div></li>
+      </ul>
+    </div>
+    <form class="form-card reveal" id="early-form" novalidate>
+      <h3>Request early access</h3>
+      <p>Takes less than a minute.</p>
+      <div class="field-row">
+        <div class="field"><label for="f-name">Your name</label><input id="f-name" name="name" autocomplete="name" required></div>
+        <div class="field"><label for="f-email">Work email</label><input id="f-email" name="email" type="email" autocomplete="email" required></div>
+      </div>
+      <div class="field"><label for="f-academy">Academy name</label><input id="f-academy" name="academy" autocomplete="organization" required></div>
+      <div class="field-row">
+        <div class="field"><label for="f-type">Type of institution</label>
+          <select id="f-type" name="type" required>
+            <option value="">Select…</option>
+            <option>Online Qur'an academy</option>
+            <option>Islamic education institute</option>
+            <option>Arabic language school</option>
+            <option>Online Islamic studies academy</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="field"><label for="f-size">Number of students <small>(optional)</small></label>
+          <select id="f-size" name="size">
+            <option value="">Select…</option>
+            <option>Under 50</option>
+            <option>50–200</option>
+            <option>200–500</option>
+            <option>500+</option>
+          </select>
+        </div>
+      </div>
+      <div class="hp" aria-hidden="true"><label for="f-website">Leave this field empty</label><input id="f-website" name="website" tabindex="-1" autocomplete="off"></div>
+      <button class="btn btn-primary" type="submit">Request early access <svg><use href="#i-arrow"/></svg></button>
+      <p class="form-msg" role="status" aria-live="polite"></p>
+      <p class="form-fine">We'll only use this to contact you about SirajOS. See our <a href="privacy.html">Privacy Policy</a>.</p>
+    </form>
+  </div>
+</section>
+
+<!-- ================= FAQ ================= -->
+<section class="faq-sec" id="faq">
+  <div class="wrap faq-grid">
+    <div class="reveal">
+      <span class="eyebrow">FAQ</span>
+      <h2>Questions from academy owners</h2>
+      <p class="lead">Something else on your mind? Email us at <a href="mailto:hello@sirajos.com">hello@sirajos.com</a>.</p>
+    </div>
+    <div class="reveal">
+      <details>
+        <summary>What is SirajOS?</summary>
+        <p>SirajOS is an AI-powered academy management system for Islamic education institutions. It brings students, classes, teachers, timetables, attendance, Qur'an progress and AI parent reports together in one platform, under your academy's name.</p>
+      </details>
+      <details>
+        <summary>What's included at launch?</summary>
+        <p>Early access includes student, class and teacher management, a weekly timetable shown in everyone's local time, attendance, Qur'an progress tracking and AI-drafted parent reports. Billing and teacher payroll are the next modules we're building.</p>
+      </details>
+      <details>
+        <summary>Will SirajOS carry our academy's branding?</summary>
+        <p>Yes. When your team logs in, they see your academy's name and logo, and your logo appears on the progress reports families receive.</p>
+      </details>
+      <details>
+        <summary>Who is it for?</summary>
+        <p>Owners and administrators of online Qur'an academies, Islamic education institutes, Arabic language schools and online Islamic studies academies. It's built for institutions with teams of teachers, not for individual students or independent tutors.</p>
+      </details>
+      <details>
+        <summary>How is it different from general school management software?</summary>
+        <p>SirajOS is designed around how Islamic academies operate: Qur'an memorization, reading and recitation progress, one-to-one and group classes, and students and teachers spread across countries and time zones.</p>
+      </details>
+      <details>
+        <summary>What does the AI do?</summary>
+        <p>It drafts monthly progress reports for parents from the attendance and progress your teachers record. Your academy reviews each report before it goes to the family, so parents stay informed without hours of writing.</p>
+      </details>
+      <details>
+        <summary>When can we start, and how much does it cost?</summary>
+        <p>We're onboarding a small group of academies from January 2027. Request early access and we'll share details, including pricing, when we get in touch.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FINAL CTA ================= -->
+<section class="final">
+  <div class="wrap reveal">
+    <h2>Less admin. More teaching<span class="dot">.</span></h2>
+    <p class="lead">Give your academy the platform it deserves, and give your time back to what matters most.</p>
+    <div class="hero-ctas">
+      <a class="btn btn-primary" href="#early-access">Request early access <svg><use href="#i-arrow"/></svg></a>
+      <a class="btn btn-ghost" href="mailto:hello@sirajos.com">Contact us</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <img src="assets/sirajos-logo-horizontal-white.svg" alt="SirajOS" width="102" height="30">
+    <div class="meaning"><span class="arabic" lang="ar">سِرَاج</span><span>Siraj: lamp, light (Qur'an 25:61)</span></div>
+    <div class="foot-links"><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="mailto:hello@sirajos.com">hello@sirajos.com</a><span>© <span id="year">2026</span> SirajOS</span></div>
+  </div>
+</footer>
+
+<script src="assets/site.js"></script>
+</body>
+</html>
