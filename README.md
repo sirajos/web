@@ -30,6 +30,15 @@ Requests are saved to the `early_access_requests` table in the **sirajos-web** S
 
 ## Deploying
 
-Hosted on Vercel as a static site: no framework, no build command, output directory is the repo root. Every push to `main` deploys.
+Hosted on Vercel as a static site (project `sirajos-web`): no framework, no build command, output directory is the repo root. `.vercelignore` keeps repo-only files (`README.md`, `scripts/`, `.claude/`) off the live site.
+
+The repo is private and owned by the `sirajos` GitHub org, which Vercel's free plan can't deploy from automatically, so pushing to `main` does **not** deploy. Deploy from this folder with the Vercel CLI:
+
+```bash
+npx vercel@latest login          # once per machine
+npx vercel@latest deploy --prod  # publishes to sirajos.com
+```
+
+Run the second command after committing a change. `npx vercel@latest deploy` (no `--prod`) makes a private preview link to check first.
 
 **Content Security Policy:** if you edit either of the two one-line inline scripts (the `js` class in the `index.html` head, or the footer year script), update its `sha256` hash in `vercel.json`, or the browser will block it. If you add a new third-party service, add its domain to the policy too.
