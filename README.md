@@ -29,6 +29,8 @@ Then open http://localhost:4321. This small server sends the same headers as Ver
 
 Requests are saved to the `early_access_requests` table in the **sirajos-web** Supabase project (US East). The publishable key in `assets/site.js` can only insert rows; it can't read, change or delete them. View requests in the Supabase dashboard under Table Editor.
 
+**Spam cap:** because that key is public, a script could post requests straight to the database. A trigger (`limit_early_access_requests`) refuses new requests past 30 an hour or 100 a day; the form then shows its "please email hello@sirajos.com" message. Real sign-ups are far below that. If they ever get close, raise the numbers in a new migration.
+
 **Email alerts:** after each new request, a database trigger calls the `notify-early-access` Edge Function, which emails hello@sirajos.com through [Resend](https://resend.com) with Reply-To set to the person who asked. It needs the `RESEND_API_KEY` secret (Supabase dashboard > Edge Functions > Secrets) and sirajos.com verified in Resend. Until then, requests wait with an empty `notified_at` and are emailed on the next call after the key is set. The SQL is in `supabase/migrations/`. To deploy a change to the function:
 
 ```bash
@@ -49,3 +51,11 @@ npx vercel@latest deploy --prod  # publishes to sirajos.com
 Run the second command after committing a change. `npx vercel@latest deploy` (no `--prod`) makes a private preview link to check first.
 
 **Content Security Policy:** if you edit either of the two one-line inline scripts (the `js` class in the `index.html` head, or the footer year script), update its `sha256` hash in `vercel.json`, or the browser will block it. If you add a new third-party service, add its domain to the policy too.
+
+## Domain and email
+
+DNS for sirajos.com is on Cloudflare. The website records (apex `A` and `www` `CNAME`) must stay **DNS only**: proxying them breaks HTTPS. Keep these email records:
+
+- **Cloudflare Email Routing** (forwards hello@sirajos.com): the root `MX` records, the root SPF `TXT` and `cf2024-1._domainkey`.
+- **Resend** (sends the alert emails): `resend._domainkey` `TXT`, `send` `MX` and `TXT`, and the `rsend` `CNAME`.
+- **DMARC**: `_dmarc` is monitoring-only (`p=none`). Reports appear in Cloudflare under Email > DMARC Management. After a few weeks of clean reports, it can be tightened to `p=quarantine`.
