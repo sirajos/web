@@ -38,6 +38,13 @@ const db = createClient(Deno.env.get("SUPABASE_URL")!, secretKey(), {
   auth: { persistSession: false, autoRefreshToken: false },
 });
 
+// Read per call, so a secret added or changed later works without redeploying.
+// A key pasted into the dashboard can pick up spaces or quotes: drop them.
+function resendKey(): string {
+  const raw = (Deno.env.get("RESEND_API_KEY") ?? "").trim();
+  return raw.replace(/^(["'])(.*)\1$/, "$2").trim();
+}
+
 const oneLine = (s: string) => s.replace(/[\r\n\t]+/g, " ").trim();
 const HTML_ESCAPES: Record<string, string> = {
   "&": "&amp;",
@@ -90,13 +97,19 @@ function email(r: EarlyAccessRequest, from: string, to: string) {
 Deno.serve(async (req) => {
   if (req.method !== "POST") return new Response(null, { status: 405 });
 
-  // Read per call, so a secret added later works without redeploying.
-  const apiKey = Deno.env.get("RESEND_API_KEY");
+  const apiKey = resendKey();
   const to = Deno.env.get("NOTIFY_TO") ?? "hello@sirajos.com";
   const from = Deno.env.get("NOTIFY_FROM") ?? "SirajOS <notifications@sirajos.com>";
   if (!apiKey) {
     // Leave requests pending; they're sent on the first call after the key is set.
     return Response.json({ ok: false, reason: "RESEND_API_KEY is not set" }, { status: 503 });
+  }
+  if (!apiKey.startsWith("re_")) {
+    // Describes the value without logging any of it.
+    console.error(
+      `RESEND_API_KEY doesn't look like a Resend API key (those start with "re_"): ` +
+        `it's ${apiKey.length} characters${/\s/.test(apiKey) ? " and contains spaces" : ""}`,
+    );
   }
 
   // Claim every request not yet emailed in one UPDATE, so two overlapping
