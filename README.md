@@ -15,6 +15,7 @@ Plain HTML and CSS, with no build step and no dependencies.
 | `assets/fonts/` | Self-hosted Inter font (no requests to Google) |
 | `assets/og-image.png` | Link-preview image for WhatsApp, LinkedIn and X |
 | `vercel.json` | Security headers (including the Content Security Policy) and caching |
+| `supabase/` | Database migrations and the `notify-early-access` Edge Function (not part of the site) |
 
 ## Run it locally
 
@@ -28,9 +29,15 @@ Then open http://localhost:4321. This small server sends the same headers as Ver
 
 Requests are saved to the `early_access_requests` table in the **sirajos-web** Supabase project (US East). The publishable key in `assets/site.js` can only insert rows; it can't read, change or delete them. View requests in the Supabase dashboard under Table Editor.
 
+**Email alerts:** after each new request, a database trigger calls the `notify-early-access` Edge Function, which emails hello@sirajos.com through [Resend](https://resend.com) with Reply-To set to the person who asked. It needs the `RESEND_API_KEY` secret (Supabase dashboard > Edge Functions > Secrets) and sirajos.com verified in Resend. Until then, requests wait with an empty `notified_at` and are emailed on the next call after the key is set. The SQL is in `supabase/migrations/`. To deploy a change to the function:
+
+```bash
+npx supabase functions deploy notify-early-access --no-verify-jwt --project-ref yvcaivbmmmgicakchlow
+```
+
 ## Deploying
 
-Hosted on Vercel as a static site (project `sirajos-web`): no framework, no build command, output directory is the repo root. `.vercelignore` keeps repo-only files (`README.md`, `scripts/`, `.claude/`) off the live site.
+Hosted on Vercel as a static site (project `sirajos-web`): no framework, no build command, output directory is the repo root. `.vercelignore` keeps repo-only files (`README.md`, `scripts/`, `supabase/`, `.claude/`) off the live site.
 
 The repo is private and owned by the `sirajos` GitHub org, which Vercel's free plan can't deploy from automatically, so pushing to `main` does **not** deploy. Deploy from this folder with the Vercel CLI:
 
